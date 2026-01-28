@@ -8,6 +8,7 @@ import {
   X,
   Users,
   LayoutGrid,
+  Calculator,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -80,6 +81,12 @@ export function Sidebar() {
       label: "Raw Material Costing",
       path: "/rmc",
       icon: List,
+      module: "RAW_MATERIAL_COSTING",
+    },
+    {
+      label: "Costing Calculator",
+      path: "/costing-calculator",
+      icon: Calculator,
       module: "RAW_MATERIAL_COSTING",
     },
     {
