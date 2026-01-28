@@ -27,6 +27,7 @@ import NotFound from "./pages/NotFound";
 import UserManagement from "./pages/UserManagement";
 import UserDetail from "./pages/UserDetail";
 import LabourManagement from "./pages/LabourManagement";
+import CostingAnalysis from "./pages/CostingAnalysis";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
