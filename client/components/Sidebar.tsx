@@ -8,6 +8,7 @@ import {
   X,
   Users,
   LayoutGrid,
+  Calculator,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
