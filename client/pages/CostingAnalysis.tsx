@@ -77,11 +77,12 @@ export default function CostingAnalysis() {
   const calculateCosts = () => {
     // 1. Shipper Box Cost / Kg
     const shipperBoxCostPerKg =
-      inputs.shipperBoxQty > 0 ? inputs.shipperBoxCost / inputs.shipperBoxQty : 0;
+      inputs.shipperBoxQty > 0
+        ? inputs.shipperBoxCost / inputs.shipperBoxQty
+        : 0;
 
     // 2. Hygiene Cost / Kg
-    const hygieneCostPerKg =
-      inputs.hygieneCostPerUnit * inputs.hygieneQtyPerKg;
+    const hygieneCostPerKg = inputs.hygieneCostPerUnit * inputs.hygieneQtyPerKg;
 
     // 3. Scavenger Cost / Kg
     const scavengerCostPerKg =
@@ -94,7 +95,8 @@ export default function CostingAnalysis() {
     const smallerSizePackagingCostPerKg = inputs.smallerSizePackagingCost;
 
     // 6. Mono Carton Cost / Kg
-    const monoCartonCostPerKg = inputs.monoCartonCostPerUnit * inputs.monoCartonQtyPerKg;
+    const monoCartonCostPerKg =
+      inputs.monoCartonCostPerUnit * inputs.monoCartonQtyPerKg;
 
     // 7. Sticker Cost / Kg
     const stickerCostPerKg = inputs.stickerCostPerUnit * inputs.stickerQtyPerKg;
@@ -104,8 +106,7 @@ export default function CostingAnalysis() {
       inputs.butterPaperCostPerKg * inputs.butterPaperQtyPerKg;
 
     // 9. Excess Stock Cost / Kg
-    const excessStockCostPerKg =
-      inputs.excessWeightPerKg * inputs.rmcCostPerKg;
+    const excessStockCostPerKg = inputs.excessWeightPerKg * inputs.rmcCostPerKg;
 
     // Material Wastage Cost / Kg
     const wastageBaseSum =
@@ -153,7 +154,9 @@ export default function CostingAnalysis() {
           title="Costing Analysis"
           description="Calculate packaging & handling cost per Kg for products"
           breadcrumbs={[{ label: "Costing Analysis" }]}
-          icon={<Calculator className="w-6 h-6 text-blue-600 dark:text-blue-400" />}
+          icon={
+            <Calculator className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+          }
         />
 
         <div className="space-y-6">
@@ -182,12 +185,16 @@ export default function CostingAnalysis() {
           {/* 1. Shipper Box Cost Section */}
           <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
             <h3 className="text-base font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+              <span className="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                1
+              </span>
               Shipper Box Cost
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Cost per Box (₹)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Cost per Box (₹)
+                </Label>
                 <Input
                   type="number"
                   name="shipperBoxCost"
@@ -199,7 +206,9 @@ export default function CostingAnalysis() {
                 />
               </div>
               <div>
-                <Label className="text-sm font-medium mb-2 block">Qty per Box (Kg)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Qty per Box (Kg)
+                </Label>
                 <Input
                   type="number"
                   name="shipperBoxQty"
@@ -216,12 +225,16 @@ export default function CostingAnalysis() {
           {/* 2. Hygiene Cost Section */}
           <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
             <h3 className="text-base font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+              <span className="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                2
+              </span>
               Hygiene Cost
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Cost per Unit (₹)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Cost per Unit (₹)
+                </Label>
                 <Input
                   type="number"
                   name="hygieneCostPerUnit"
@@ -233,7 +246,9 @@ export default function CostingAnalysis() {
                 />
               </div>
               <div>
-                <Label className="text-sm font-medium mb-2 block">Qty used per Kg</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Qty used per Kg
+                </Label>
                 <Input
                   type="number"
                   name="hygieneQtyPerKg"
@@ -250,12 +265,16 @@ export default function CostingAnalysis() {
           {/* 3. Scavenger Cost Section */}
           <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
             <h3 className="text-base font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span>
+              <span className="bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                3
+              </span>
               Scavenger Cost
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Cost per Unit (₹)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Cost per Unit (₹)
+                </Label>
                 <Input
                   type="number"
                   name="scavengerCostPerUnit"
@@ -267,7 +286,9 @@ export default function CostingAnalysis() {
                 />
               </div>
               <div>
-                <Label className="text-sm font-medium mb-2 block">Qty used per Kg</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Qty used per Kg
+                </Label>
                 <Input
                   type="number"
                   name="scavengerQtyPerKg"
@@ -284,12 +305,16 @@ export default function CostingAnalysis() {
           {/* 4. MAP Cost Section */}
           <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
             <h3 className="text-base font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">4</span>
+              <span className="bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                4
+              </span>
               MAP Cost
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Cost per Kg (₹)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Cost per Kg (₹)
+                </Label>
                 <Input
                   type="number"
                   name="mapCostPerKg"
@@ -306,12 +331,16 @@ export default function CostingAnalysis() {
           {/* 5. Smaller Size Packaging Section */}
           <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
             <h3 className="text-base font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">5</span>
+              <span className="bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                5
+              </span>
               Smaller Size Packaging Cost
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Cost per Kg (₹)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Cost per Kg (₹)
+                </Label>
                 <Input
                   type="number"
                   name="smallerSizePackagingCost"
@@ -328,12 +357,16 @@ export default function CostingAnalysis() {
           {/* 6. Mono Carton Cost Section */}
           <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
             <h3 className="text-base font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">6</span>
+              <span className="bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                6
+              </span>
               Mono Carton Cost
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Cost per Carton (₹)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Cost per Carton (₹)
+                </Label>
                 <Input
                   type="number"
                   name="monoCartonCostPerUnit"
@@ -345,7 +378,9 @@ export default function CostingAnalysis() {
                 />
               </div>
               <div>
-                <Label className="text-sm font-medium mb-2 block">Qty used per Kg</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Qty used per Kg
+                </Label>
                 <Input
                   type="number"
                   name="monoCartonQtyPerKg"
@@ -362,12 +397,16 @@ export default function CostingAnalysis() {
           {/* 7. Sticker Cost Section */}
           <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
             <h3 className="text-base font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">7</span>
+              <span className="bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                7
+              </span>
               Sticker Cost
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Cost per Sticker (₹)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Cost per Sticker (₹)
+                </Label>
                 <Input
                   type="number"
                   name="stickerCostPerUnit"
@@ -379,7 +418,9 @@ export default function CostingAnalysis() {
                 />
               </div>
               <div>
-                <Label className="text-sm font-medium mb-2 block">Qty used per Kg</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Qty used per Kg
+                </Label>
                 <Input
                   type="number"
                   name="stickerQtyPerKg"
@@ -396,12 +437,16 @@ export default function CostingAnalysis() {
           {/* 8. Butter Paper Cost Section */}
           <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
             <h3 className="text-base font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">8</span>
+              <span className="bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                8
+              </span>
               Butter Paper Cost
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Cost per Kg (₹)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Cost per Kg (₹)
+                </Label>
                 <Input
                   type="number"
                   name="butterPaperCostPerKg"
@@ -413,7 +458,9 @@ export default function CostingAnalysis() {
                 />
               </div>
               <div>
-                <Label className="text-sm font-medium mb-2 block">Qty used per Kg</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Qty used per Kg
+                </Label>
                 <Input
                   type="number"
                   name="butterPaperQtyPerKg"
@@ -430,12 +477,16 @@ export default function CostingAnalysis() {
           {/* 9. Excess Stock Cost Section */}
           <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
             <h3 className="text-base font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-              <span className="bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">9</span>
+              <span className="bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
+                9
+              </span>
               Excess Stock Cost
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Excess Weight per Kg</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Excess Weight per Kg
+                </Label>
                 <Input
                   type="number"
                   name="excessWeightPerKg"
@@ -447,7 +498,9 @@ export default function CostingAnalysis() {
                 />
               </div>
               <div>
-                <Label className="text-sm font-medium mb-2 block">RMC Cost per Kg (₹)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  RMC Cost per Kg (₹)
+                </Label>
                 <Input
                   type="number"
                   name="rmcCostPerKg"
@@ -469,7 +522,9 @@ export default function CostingAnalysis() {
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm font-medium mb-2 block">Wastage Percentage (%)</Label>
+                <Label className="text-sm font-medium mb-2 block">
+                  Wastage Percentage (%)
+                </Label>
                 <Input
                   type="number"
                   name="wastagePercentage"
@@ -497,68 +552,109 @@ export default function CostingAnalysis() {
           {results && (
             <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-6">
               <h2 className="text-lg font-semibold mb-4 text-slate-900 dark:text-white">
-                📤 Costing Results for: <span className="text-blue-600 dark:text-blue-400">{inputs.productName || "Product"}</span>
+                📤 Costing Results for:{" "}
+                <span className="text-blue-600 dark:text-blue-400">
+                  {inputs.productName || "Product"}
+                </span>
               </h2>
 
               {/* Step-by-Step Calculations */}
               <div className="mb-6 space-y-3 text-sm">
                 <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded border border-blue-200 dark:border-blue-800">
                   <p className="font-medium text-blue-900 dark:text-blue-200">
-                    1️⃣ Shipper Box Cost / Kg = {inputs.shipperBoxCost} ÷ {inputs.shipperBoxQty} = <span className="font-bold">₹{results.shipperBoxCostPerKg.toFixed(2)}/Kg</span>
+                    1️⃣ Shipper Box Cost / Kg = {inputs.shipperBoxCost} ÷{" "}
+                    {inputs.shipperBoxQty} ={" "}
+                    <span className="font-bold">
+                      ₹{results.shipperBoxCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
 
                 <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded border border-blue-200 dark:border-blue-800">
                   <p className="font-medium text-blue-900 dark:text-blue-200">
-                    2️⃣ Hygiene Cost / Kg = {inputs.hygieneCostPerUnit} × {inputs.hygieneQtyPerKg} = <span className="font-bold">₹{results.hygieneCostPerKg.toFixed(2)}/Kg</span>
+                    2️⃣ Hygiene Cost / Kg = {inputs.hygieneCostPerUnit} ×{" "}
+                    {inputs.hygieneQtyPerKg} ={" "}
+                    <span className="font-bold">
+                      ₹{results.hygieneCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
 
                 <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded border border-blue-200 dark:border-blue-800">
                   <p className="font-medium text-blue-900 dark:text-blue-200">
-                    3️⃣ Scavenger Cost / Kg = {inputs.scavengerCostPerUnit} × {inputs.scavengerQtyPerKg} = <span className="font-bold">₹{results.scavengerCostPerKg.toFixed(2)}/Kg</span>
+                    3️⃣ Scavenger Cost / Kg = {inputs.scavengerCostPerUnit} ×{" "}
+                    {inputs.scavengerQtyPerKg} ={" "}
+                    <span className="font-bold">
+                      ₹{results.scavengerCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
 
                 <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded border border-blue-200 dark:border-blue-800">
                   <p className="font-medium text-blue-900 dark:text-blue-200">
-                    4️⃣ MAP Cost / Kg = <span className="font-bold">₹{results.mapCostPerKg.toFixed(2)}/Kg</span>
+                    4️⃣ MAP Cost / Kg ={" "}
+                    <span className="font-bold">
+                      ₹{results.mapCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
 
                 <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded border border-blue-200 dark:border-blue-800">
                   <p className="font-medium text-blue-900 dark:text-blue-200">
-                    5️⃣ Smaller Size Packaging Cost / Kg = <span className="font-bold">₹{results.smallerSizePackagingCostPerKg.toFixed(2)}/Kg</span>
+                    5️⃣ Smaller Size Packaging Cost / Kg ={" "}
+                    <span className="font-bold">
+                      ₹{results.smallerSizePackagingCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
 
                 <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded border border-blue-200 dark:border-blue-800">
                   <p className="font-medium text-blue-900 dark:text-blue-200">
-                    6️⃣ Mono Carton Cost / Kg = {inputs.monoCartonCostPerUnit} × {inputs.monoCartonQtyPerKg} = <span className="font-bold">₹{results.monoCartonCostPerKg.toFixed(2)}/Kg</span>
+                    6️⃣ Mono Carton Cost / Kg = {inputs.monoCartonCostPerUnit} ×{" "}
+                    {inputs.monoCartonQtyPerKg} ={" "}
+                    <span className="font-bold">
+                      ₹{results.monoCartonCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
 
                 <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded border border-blue-200 dark:border-blue-800">
                   <p className="font-medium text-blue-900 dark:text-blue-200">
-                    7️⃣ Sticker Cost / Kg = {inputs.stickerCostPerUnit} × {inputs.stickerQtyPerKg} = <span className="font-bold">₹{results.stickerCostPerKg.toFixed(2)}/Kg</span>
+                    7️⃣ Sticker Cost / Kg = {inputs.stickerCostPerUnit} ×{" "}
+                    {inputs.stickerQtyPerKg} ={" "}
+                    <span className="font-bold">
+                      ₹{results.stickerCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
 
                 <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded border border-blue-200 dark:border-blue-800">
                   <p className="font-medium text-blue-900 dark:text-blue-200">
-                    8️⃣ Butter Paper Cost / Kg = {inputs.butterPaperCostPerKg} × {inputs.butterPaperQtyPerKg} = <span className="font-bold">₹{results.butterPaperCostPerKg.toFixed(2)}/Kg</span>
+                    8️⃣ Butter Paper Cost / Kg = {inputs.butterPaperCostPerKg} ×{" "}
+                    {inputs.butterPaperQtyPerKg} ={" "}
+                    <span className="font-bold">
+                      ₹{results.butterPaperCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
 
                 <div className="bg-blue-50 dark:bg-blue-950 p-3 rounded border border-blue-200 dark:border-blue-800">
                   <p className="font-medium text-blue-900 dark:text-blue-200">
-                    9️⃣ Excess Stock Cost / Kg = {inputs.excessWeightPerKg} × {inputs.rmcCostPerKg} = <span className="font-bold">₹{results.excessStockCostPerKg.toFixed(2)}/Kg</span>
+                    9️⃣ Excess Stock Cost / Kg = {inputs.excessWeightPerKg} ×{" "}
+                    {inputs.rmcCostPerKg} ={" "}
+                    <span className="font-bold">
+                      ₹{results.excessStockCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
 
                 <div className="bg-amber-50 dark:bg-amber-950 p-3 rounded border border-amber-200 dark:border-amber-800">
                   <p className="font-medium text-amber-900 dark:text-amber-200">
-                    ⚠️ Material Wastage Cost / Kg ({inputs.wastagePercentage}%) = <span className="font-bold">₹{results.materialWastageCostPerKg.toFixed(2)}/Kg</span>
+                    ⚠️ Material Wastage Cost / Kg ({inputs.wastagePercentage}%)
+                    ={" "}
+                    <span className="font-bold">
+                      ₹{results.materialWastageCostPerKg.toFixed(2)}/Kg
+                    </span>
                   </p>
                 </div>
               </div>
